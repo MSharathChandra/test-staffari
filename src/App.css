@@ -28,6 +28,37 @@
   color: #61dafb;
 }
 
+/* Start word above the viewport and drop it down with squash/bounce */
+.staffari-fall {
+  animation: staffariDrop 1.4s ease-out forwards;
+  transform-origin: center bottom;
+}
+
+@keyframes staffariDrop {
+  0% {
+    transform: translate(-50%, -140vh) scaleY(1);
+  }
+  70% {
+    transform: translate(-50%, 0) scaleY(0.7) scaleX(1.1); /* impact squash */
+  }
+  85% {
+    transform: translate(-50%, -40px) scaleY(1.05) scaleX(0.95); /* rebound */
+  }
+  100% {
+    transform: translate(-50%, 0) scaleY(1) scaleX(1); /* settle on ground */
+  }
+}
+
+/* GIF that plays on impact — center it on the text baseline */
+.staffari-impact-gif {
+  position: absolute;
+  left: 50%;
+  bottom: 200px; /* same as title's bottom so it sits at the ground */
+  transform: translateX(-50%);
+  width: 420px; /* tweak for size of your effect */
+  pointer-events: none;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
